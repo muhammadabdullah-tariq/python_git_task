@@ -8,7 +8,10 @@ class TaskManager:
         self.tasks = tasks if tasks is not None else []
 
     def add_task(self, title):
-        """Create a task and return it."""
+        """Create a task and return it. Raises ValueError for an empty title."""
+        title = title.strip()
+        if not title:
+            raise ValueError("Task title cannot be empty.")
         task = {"id": len(self.tasks) + 1, "title": title, "completed": False}
         self.tasks.append(task)
         return task
