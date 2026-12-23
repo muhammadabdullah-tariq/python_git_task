@@ -1,5 +1,7 @@
 """Core logic for the Student Task Manager."""
 
+MAX_TITLE_LENGTH = 100
+
 
 class TaskManager:
     """Keeps a list of tasks, each with an id, a title and a completed flag."""
@@ -12,6 +14,10 @@ class TaskManager:
         title = title.strip()
         if not title:
             raise ValueError("Task title cannot be empty.")
+        if len(title) > MAX_TITLE_LENGTH:
+            raise ValueError(
+                f"Task title cannot be longer than {MAX_TITLE_LENGTH} characters."
+            )
         task = {"id": len(self.tasks) + 1, "title": title, "completed": False}
         self.tasks.append(task)
         return task
