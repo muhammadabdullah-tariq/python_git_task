@@ -32,5 +32,9 @@ class TaskManager:
         return task
 
     def delete_task(self, task_id):
-        """Remove a task by its position in the list and return it."""
-        return self.tasks.pop(task_id - 1)
+        """Remove the task with this id and return it. Raises ValueError if missing."""
+        task = self.find_task(task_id)
+        if task is None:
+            raise ValueError(f"No task with id {task_id}.")
+        self.tasks.remove(task)
+        return task
