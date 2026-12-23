@@ -18,7 +18,8 @@ class TaskManager:
             raise ValueError(
                 f"Task title cannot be longer than {MAX_TITLE_LENGTH} characters."
             )
-        task = {"id": len(self.tasks) + 1, "title": title, "completed": False}
+        next_id = max((task["id"] for task in self.tasks), default=0) + 1
+        task = {"id": next_id, "title": title, "completed": False}
         self.tasks.append(task)
         return task
 
