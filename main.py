@@ -1,5 +1,6 @@
 """Console menu for the Student Task Manager."""
 
+from storage import load_tasks, save_tasks
 from task_manager import TaskManager
 
 MENU = """
@@ -39,7 +40,7 @@ def delete_task(manager):
 
 
 def main():
-    manager = TaskManager()
+    manager = TaskManager(load_tasks())
     actions = {"1": add_task, "2": show_tasks, "3": complete_task, "4": delete_task}
     while True:
         print(MENU)
@@ -53,6 +54,7 @@ def main():
             continue
         try:
             action(manager)
+            save_tasks(manager.tasks)
         except ValueError as error:
             print(f"Error: {error}")
 
