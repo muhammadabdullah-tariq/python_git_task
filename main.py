@@ -27,10 +27,18 @@ def add_task(manager):
     print(f"Added task {task['id']}: {task['title']}")
 
 
+def read_task_id(prompt):
+    text = input(prompt).strip()
+    try:
+        return int(text)
+    except ValueError:
+        raise ValueError("Please enter a task id as a whole number.") from None
+
+
 def complete_task(manager):
-    task_id = int(input("Id of the task to complete: "))
-    manager.complete_task(task_id)
-    print(f"Task {task_id} completed.")
+    task_id = read_task_id("Id of the task to complete: ")
+    task = manager.complete_task(task_id)
+    print(f"Completed task {task_id}: {task['title']}")
 
 
 def delete_task(manager):
