@@ -35,8 +35,11 @@ def complete_task(manager):
 
 def delete_task(manager):
     task_id = int(input("Id of the task to delete: "))
-    manager.delete_task(task_id)
-    print(f"Task {task_id} deleted.")
+    if input(f"Delete task {task_id}? (y/n): ").strip().lower() != "y":
+        print("Nothing deleted.")
+        return
+    task = manager.delete_task(task_id)
+    print(f"Deleted task {task_id}: {task['title']}")
 
 
 def main():
