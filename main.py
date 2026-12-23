@@ -29,8 +29,8 @@ def add_task(manager):
 
 def complete_task(manager):
     task_id = int(input("Id of the task to complete: "))
-    manager.complete_task(task_id)
-    print(f"Task {task_id} completed.")
+    task = manager.complete_task(task_id)
+    print(f"Completed task {task_id}: {task['title']}")
 
 
 def delete_task(manager):

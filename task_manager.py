@@ -29,6 +29,8 @@ class TaskManager:
         task = self.find_task(task_id)
         if task is None:
             raise ValueError(f"No task with id {task_id}.")
+        if task["completed"]:
+            raise ValueError(f"Task {task_id} is already completed.")
         task["completed"] = True
         return task
 
