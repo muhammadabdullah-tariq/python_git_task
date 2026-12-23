@@ -34,10 +34,13 @@ class TaskManager:
         return None
 
     def complete_task(self, task_id):
-        """Mark a task as completed and return it."""
+        """Mark a task as completed and return it. Raises ValueError if missing."""
         task = self.find_task(task_id)
-        if task is not None:
-            task["completed"] = True
+        if task is None:
+            raise ValueError(f"No task with id {task_id}.")
+        if task["completed"]:
+            raise ValueError(f"Task {task_id} is already completed.")
+        task["completed"] = True
         return task
 
     def delete_task(self, task_id):
