@@ -6,6 +6,8 @@ MENU = """
 Student Task Manager
 1. Add task
 2. Show tasks
+3. Complete task
+4. Delete task
 0. Exit"""
 
 
@@ -24,9 +26,21 @@ def add_task(manager):
     print(f"Added task {task['id']}: {task['title']}")
 
 
+def complete_task(manager):
+    task_id = int(input("Id of the task to complete: "))
+    manager.complete_task(task_id)
+    print(f"Task {task_id} completed.")
+
+
+def delete_task(manager):
+    task_id = int(input("Id of the task to delete: "))
+    manager.delete_task(task_id)
+    print(f"Task {task_id} deleted.")
+
+
 def main():
     manager = TaskManager()
-    actions = {"1": add_task, "2": show_tasks}
+    actions = {"1": add_task, "2": show_tasks, "3": complete_task, "4": delete_task}
     while True:
         print(MENU)
         choice = input("Choose an option: ").strip()
@@ -37,7 +51,10 @@ def main():
         if action is None:
             print("Invalid option, please try again.")
             continue
-        action(manager)
+        try:
+            action(manager)
+        except ValueError as error:
+            print(f"Error: {error}")
 
 
 if __name__ == "__main__":

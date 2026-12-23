@@ -23,3 +23,14 @@ class TaskManager:
             if task["id"] == task_id:
                 return task
         return None
+
+    def complete_task(self, task_id):
+        """Mark a task as completed and return it."""
+        task = self.find_task(task_id)
+        if task is not None:
+            task["completed"] = True
+        return task
+
+    def delete_task(self, task_id):
+        """Remove a task by its position in the list and return it."""
+        return self.tasks.pop(task_id - 1)
