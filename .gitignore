@@ -1,29 +1,24 @@
-# Angular specific
-/dist/
-/out-tsc/
-/tmp/
-/coverage/
-/e2e/test-output/
-/.angular/
-.angular/
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
-# Node modules and dependency files
-/node_modules/
+# Virtual environments
+.venv/
+venv/
+env/
 
-# Environment files
-/.env
+# Packaging and coverage
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
 
-# Angular CLI and build artefacts
-/.angular-cli.json
-/.ng/
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Environment files and editors
+.env
+.vscode/
+.idea/
 
 # Local task data
 tasks.json
