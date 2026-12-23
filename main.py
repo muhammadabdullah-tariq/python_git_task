@@ -42,7 +42,7 @@ def complete_task(manager):
 
 
 def delete_task(manager):
-    task_id = int(input("Id of the task to delete: "))
+    task_id = read_task_id("Id of the task to delete: ")
     if input(f"Delete task {task_id}? (y/n): ").strip().lower() != "y":
         print("Nothing deleted.")
         return
